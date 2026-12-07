@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, canonical, jsonLd } = Astro.props;
+
+const pageTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.mainSite}/#organization`,
+  name: SITE.name,
+  legalName: SITE.org.legalName,
+  url: SITE.mainSite,
+  foundingDate: SITE.org.foundingYear,
+  description:
+    'Software house dan IT solution di Surabaya sejak 2011. Pengembangan aplikasi bisnis custom, ERP, fleet management, sales automation, GIS, dan AI surveillance.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.org.street,
+    addressLocality: SITE.org.city,
+    addressRegion: SITE.org.region,
+    addressCountry: SITE.org.country,
+  },
+  sameAs: SITE.org.sameAs,
+};
+
+const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const blocks = [organizationLd, ...extra];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(blocks)} />
+  </head>
+  <body>
+    <a class="skip" href="#konten">Lewati ke konten</a>
+    <header class="site-header">
+      <div class="wrap wrap--wide">
+        <a class="brand" href="/">Kersen<span>.</span>Panduan</a>
+        <nav class="site-nav" aria-label="Navigasi utama">
+          <a href="/">Artikel</a>
+          <a href={SITE.mainSite}>Situs Utama</a>
+          <a href={`${SITE.mainSite}/portofolio`}>Portofolio</a>
+        </nav>
+      </div>
+    </header>
+    <main id="konten">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap wrap--wide">
+        <p>
+          <strong>{SITE.org.legalName}</strong> — software house di {SITE.org.city} sejak {SITE.org.foundingYear}.
+        </p>
+        <p>
+          <a href={SITE.mainSite}>{SITE.mainSite.replace('https://', '')}</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

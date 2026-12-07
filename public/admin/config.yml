@@ -1,0 +1,66 @@
+backend:
+  name: github
+  repo: aksarapenuhmakna-sudo/Boost-SEO-Kersen
+  branch: main
+  base_url: https://sveltia-cms-auth.GANTI-SUBDOMAIN.workers.dev
+
+# Panel editor dibuka di /admin
+locale: id
+publish_mode: simple
+
+media_folder: public/gambar
+public_folder: /gambar
+
+collections:
+  - name: artikel
+    label: Artikel
+    label_singular: Artikel
+    description: Panduan dan studi kasus yang tampil di halaman utama.
+    folder: src/content/artikel
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    summary: '{{title}} — {{date}}'
+    sortable_fields: [date, title]
+    fields:
+      - name: title
+        label: Judul
+        widget: string
+        hint: 50–60 karakter, memuat kata kunci utama.
+      - name: description
+        label: Deskripsi SEO
+        widget: text
+        hint: 140–155 karakter. Ini yang muncul di hasil pencarian Google.
+      - name: date
+        label: Tanggal terbit
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        picker_utc: true
+      - name: kategori
+        label: Kategori
+        widget: select
+        options: [Panduan, Studi Kasus, Software House, Teknologi]
+        default: Panduan
+      - name: penulis
+        label: Penulis
+        widget: string
+        default: Tim Kersen
+      - name: draft
+        label: Simpan sebagai draft
+        widget: boolean
+        default: true
+        hint: Artikel draft tidak ikut ter-build dan tidak muncul di situs.
+      - name: body
+        label: Isi artikel
+        widget: markdown
+      - name: faq
+        label: FAQ (opsional)
+        widget: list
+        required: false
+        hint: Setiap pasangan tanya-jawab otomatis menjadi schema FAQPage.
+        fields:
+          - { name: tanya, label: Pertanyaan, widget: string }
+          - { name: jawab, label: Jawaban, widget: text }

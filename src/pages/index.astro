@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../site';
+
+const posts = (await getCollection('artikel', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const fmt = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const blogLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${SITE.url}/#blog`,
+  name: `Panduan ${SITE.name}`,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: 'id-ID',
+  publisher: { '@id': `${SITE.mainSite}/#organization` },
+};
+---
+
+<Base title={SITE.name} description={SITE.description} jsonLd={blogLd}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Panduan &amp; Studi Kasus</p>
+      <h1>Aplikasi bisnis custom, dijelaskan tanpa jargon</h1>
+      <p class="lede">
+        Panduan praktis seputar ERP, fleet management, sales automation, dan transformasi
+        digital — ditulis oleh tim {SITE.org.legalName}, software house di {SITE.org.city} sejak
+        {SITE.org.foundingYear}.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <h2>Artikel terbaru</h2>
+    <ul class="post-list">
+      {
+        posts.map((post) => (
+          <li>
+            <a href={`/artikel/${post.id}/`}>
+              <h3>{post.data.title}</h3>
+            </a>
+            <p class="post-meta">
+              <span class="pill">{post.data.kategori}</span>
+              <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
+            </p>
+            <p class="excerpt">{post.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="cta">
+      <h2>Butuh aplikasi yang benar-benar cocok dengan proses bisnis Anda?</h2>
+      <p>
+        Konsultasi awal gratis dengan tim {SITE.name}. Kami bantu petakan kebutuhan sebelum
+        bicara teknologi.
+      </p>
+      <a href={SITE.mainSite}>Kunjungi {SITE.mainSite.replace('https://', '')}</a>
+    </div>
+  </div>
+</Base>
