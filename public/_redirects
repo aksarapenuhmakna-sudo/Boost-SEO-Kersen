@@ -1,0 +1,4 @@
+# Cloudflare Pages selalu mengalihkan *.html ke versi tanpa .html (308),
+# sedangkan Search Console tidak mengikuti redirect untuk verifikasi file.
+# Status 200 menjadikannya proxy, sehingga URL .html dijawab di tempat.
+/googleb2a6b050fb6abf97.html /googleb2a6b050fb6abf97 200
