@@ -21,7 +21,7 @@ const fmt = new Intl.DateTimeFormat('id-ID', {
 });
 
 const url = `${SITE.url}/artikel/${post.id}/`;
-const title = `${post.data.title} | ${SITE.name}`;
+const title = post.data.title;
 
 const articleLd = {
   '@context': 'https://schema.org',
