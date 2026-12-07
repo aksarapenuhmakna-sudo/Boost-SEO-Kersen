@@ -15,7 +15,7 @@ description: |-
 date: 2026-12-07
 kategori: Software House
 penulis: Tim Kersen
-draft: true
+draft: false
 faq: []
 ---
 
