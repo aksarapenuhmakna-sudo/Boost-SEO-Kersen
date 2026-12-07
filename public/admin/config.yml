@@ -2,7 +2,7 @@ backend:
   name: github
   repo: aksarapenuhmakna-sudo/Boost-SEO-Kersen
   branch: main
-  base_url: https://sveltia-cms-auth.GANTI-SUBDOMAIN.workers.dev
+  base_url: https://sveltia-cms-auth.aksarapenuhmakna.workers.dev
 
 # Panel editor dibuka di /admin
 locale: id
