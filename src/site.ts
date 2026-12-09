@@ -28,5 +28,5 @@ export const LAYANAN = [
   { label: 'GIS dan Web Mapping', href: `${SITE.mainSite}/gis-mapping` },
   { label: 'AI Surveillance', href: `${SITE.mainSite}/ai-surveillance` },
   { label: 'Aplikasi Mobile', href: `${SITE.mainSite}/aplikasi-mobile` },
-  { label: 'Portofolio', href: `${SITE.mainSite}/portofolio` },
+  { label: 'Portofolio', href: SITE.mainSite },
 ];
